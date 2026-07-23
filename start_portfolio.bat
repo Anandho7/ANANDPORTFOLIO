@@ -1,0 +1,3 @@
+@echo off
+echo Starting ANANDH M Portfolio Website...
+start "" "index.html"

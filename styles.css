@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;600;800;900&display=swap');
+
+:root {
+  --bg-dark: #0B0F14;
+  --bg-surface: #101620;
+  --bg-card: rgba(16, 24, 38, 0.65);
+  --pcb-green: #00C853;
+  --pcb-green-light: #00FF66;
+  --pcb-green-glow: rgba(0, 200, 83, 0.35);
+  --electric-blue: #00E5FF;
+  --electric-blue-glow: rgba(0, 229, 255, 0.35);
+  --copper-gold: #FFB300;
+  --text-white: #FFFFFF;
+  --text-muted: #94A3B8;
+  --border-glass: rgba(0, 229, 255, 0.15);
+  --border-active: rgba(0, 200, 83, 0.5);
+  --font-sans: 'Inter', sans-serif;
+  --font-tech: 'Orbitron', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  selection-background-color: var(--pcb-green);
+  selection-color: #000;
+}
+
+::selection {
+  background: var(--pcb-green);
+  color: #000000;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080C10;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pcb-green);
+  box-shadow: 0 0 10px var(--pcb-green);
+}
+
+/* Engineering Tech Grid Background */
+.bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(0, 200, 83, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 200, 83, 0.4);
+  box-shadow: 0 12px 35px -10px rgba(0, 200, 83, 0.25),
+              0 0 20px rgba(0, 229, 255, 0.15);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, var(--pcb-green), transparent);
+}
+
+/* PCB Neon Glow Buttons */
+.btn-pcb-primary {
+  background: linear-gradient(135deg, #00C853 0%, #008E3A 100%);
+  color: #000000;
+  font-weight: 700;
+  font-family: var(--font-tech);
+  letter-spacing: 0.05em;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--pcb-green-light);
+  box-shadow: 0 0 15px var(--pcb-green-glow);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-pcb-primary:hover {
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 200, 83, 0.7), 0 0 40px rgba(0, 255, 102, 0.4);
+  background: linear-gradient(135deg, #00FF66 0%, #00C853 100%);
+}
+
+.btn-pcb-secondary {
+  background: rgba(0, 229, 255, 0.08);
+  color: var(--electric-blue);
+  font-weight: 600;
+  font-family: var(--font-tech);
+  letter-spacing: 0.05em;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-pcb-secondary:hover {
+  background: rgba(0, 229, 255, 0.2);
+  border-color: var(--electric-blue);
+  color: #FFFFFF;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-pcb-outline {
+  background: transparent;
+  color: var(--text-white);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-pcb-outline:hover {
+  border-color: var(--pcb-green);
+  color: var(--pcb-green-light);
+  box-shadow: 0 0 15px rgba(0, 200, 83, 0.3);
+}
+
+/* Blinking Cursor for Typing Effect */
+.blinking-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background-color: var(--pcb-green-light);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink 0.9s infinite;
+  box-shadow: 0 0 8px var(--pcb-green-light);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Neon Text Gradient */
+.text-gradient-pcb {
+  background: linear-gradient(135deg, #00FF66 0%, #00C853 50%, #00E5FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #FFFFFF 0%, #00E5FF 70%, #00C853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* PCB Microchip Visual styling */
+.chip-visual {
+  background: #111827;
+  border: 2px solid #374151;
+  border-radius: 6px;
+  position: relative;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 20px rgba(0, 229, 255, 0.2);
+}
+
+.chip-pin {
+  background: linear-gradient(to right, #9CA3AF, #D1D5DB, #9CA3AF);
+  position: absolute;
+}
+
+/* Glow effects */
+.glow-green {
+  box-shadow: 0 0 25px rgba(0, 200, 83, 0.4);
+}
+
+.glow-blue {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+}
+
+/* Pulse animation */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.pulse-ring-anim {
+  animation: pulse-ring 3s infinite ease-in-out;
+}
+
+/* Trace flow dash animation */
+@keyframes dash-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-trace {
+  stroke-dasharray: 10 5;
+  animation: dash-flow 2s linear infinite;
+}
+
+/* Scanline Overlay */
+.scanline-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.2) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.015),
+    rgba(0, 255, 0, 0.008),
+    rgba(0, 0, 255, 0.015)
+  );
+  background-size: 100% 3px, 6px 100%;
+  z-index: 99;
+  opacity: 0.4;
+}
+
+/* Radar Sweep Animation */
+@keyframes radar-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.radar-sweep {
+  animation: radar-rotate 8s linear infinite;
+}
+
+/* Responsive Container padding */
+.section-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .section-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .glass-card {
+    border-radius: 12px;
+  }
+
+  .percent-number {
+    font-size: 9px !important;
+    letter-spacing: 0.02em !important;
+  }
+}
+
+/* Card copper trace overlay effect */
+.copper-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(0, 200, 83, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Mobile Nav Drawer animation */
+#mobile-menu {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
